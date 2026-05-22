@@ -1,0 +1,57 @@
+{
+  "name": "@everme/mcp-desktop",
+  "version": "0.3.1",
+  "description": "EverMe memory plugin for desktop AI apps (Claude Desktop, Codex). Bundles the MCP stdio server plus a one-shot install wizard that registers it into the host's mcpServers config and stores the API key at ~/.everme/desktop.env (0600).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "mcp-desktop": "./bin/mcp-server.js",
+    "mcp-desktop-install": "./bin/install.js",
+    "everme-mcp-desktop": "./bin/mcp-server.js",
+    "everme-mcp-desktop-install": "./bin/install.js"
+  },
+  "exports": {
+    "./mcp": "./bin/mcp-server.js",
+    "./install": "./bin/install.js"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "bin/",
+    "src/"
+  ],
+  "keywords": [
+    "evermind",
+    "everme",
+    "mcp",
+    "memory",
+    "ai",
+    "agent",
+    "claude-desktop",
+    "codex"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/installers.test.js tests/config.test.js",
+    "pack:dry-run": "npm pack --dry-run",
+    "prepack": "npm test"
+  },
+  "dependencies": {
+    "@everme/agent-sdk": "^0.3.1",
+    "@modelcontextprotocol/sdk": "^1.0.4"
+  },
+  "homepage": "https://everme.evermind.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EverMind-AI/everme-mcp-desktop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/EverMind-AI/everme-mcp-desktop/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}
